@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kimberley Connect - Report Details</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #F5F0E6;
+            color: #2C2B28;
+        }
+        
+        /* Header */
+        .header {
+            background: #1E3A5F;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+        }
+        
+        /* Navigation */
+        .nav {
+            background: #2C2B28;
+            padding: 12px 0;
+            text-align: center;
+        }
+        
+        .nav a {
+            color: #F5F0E6;
+            text-decoration: none;
+            margin: 0 20px;
+            padding: 8px 16px;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+        
+        .nav a:hover {
+            background: #1E3A5F;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border: 1px solid #E8E0D5;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #1E3A5F;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .report-badge {
+            background: #1E3A5F;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        h2, h3 {
+            color: #1E3A5F;
+            margin: 20px 0 10px 0;
+        }
+        
+        .map-box {
+            background: #F5F0E6;
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 1px solid #E8E0D5;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #E8E0D5;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+        
+        .current-location {
+            background: #1E3A5F;
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .current-location:hover {
+            background: #0F2B44;
+        }
+        
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .photo-btn {
+            background: #F5F0E6;
+            border: 2px dashed #E8E0D5;
+            padding: 20px;
+            text-align: center;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .photo-btn:hover {
+            background: #E8E0D5;
+            border-color: #1E3A5F;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .btn-cancel {
+            background: #DC3545;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn-submit {
+            background: #1E3A5F;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .btn-submit:hover {
+            background: #0F2B44;
+            transform: scale(1.02);
+        }
+        
+        .footer {
+            background: #1E3A5F;
+            color: #F5F0E6;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📱 Kimberley Connect</h1>
+    </div>
+    
+    <div class="nav">
+        <a href="/">🏠 Home</a>
+        <a href="#">🗺️ Community Map</a>
+        <a href="#">📞 Help Desk</a>
+    </div>
+    
+    <div class="container">
+        <div class="form-card">
+            <a href="/" class="back-link">← Back to Home</a>
+            
+            <div>
+                <div class="report-badge" id="reportTypeDisplay">
+                    📍 Reporting: Loading...
+                </div>
+            </div>
+            
+            <h2>📍 Where is the problem?</h2>
+            
+            <div class="map-box">
+                <div style="font-size: 50px; margin-bottom: 10px;">🗺️</div>
+                <p>Drag the pin to the exact location</p>
+                <input type="text" id="location" placeholder="Street name, area, or landmark" value="Limpopo Street, Hadison Park">
+                <div class="current-location" onclick="alert('📍 Using your current location: Limpopo Street, Hadison Park')">
+                    📍 Use my current location
+                </div>
+            </div>
+            
+            <h2>📸 Add photos (Optional but helpful)</h2>
+            <div class="photo-grid">
+                <div class="photo-btn" onclick="alert('📷 Take a photo of the problem')">
+                    <div style="font-size: 30px;">📷</div>
+                    Take Photo
+                </div>
+                <div class="photo-btn" onclick="alert('📁 Upload from gallery')">
+                    <div style="font-size: 30px;">📁</div>
+                    Upload
+                </div>
+                <div class="photo-btn" onclick="alert('➕ Add another photo')">
+                    <div style="font-size: 30px;">➕</div>
+                    Add More
+                </div>
+            </div>
+            
+            <h2>📝 Description (Optional)</h2>
+            <textarea id="description" rows="4" placeholder="Describe what's happening... Example: Water gushing from road surface. Started at 00:42. Flooding into street.">Water gushing from road surface. Started at 00:42. Flooding into street.</textarea>
+            
+            <div class="action-buttons">
+                <button class="btn-cancel" onclick="window.location.href='/'">Cancel</button>
+                <button class="btn-submit" onclick="submitReport()">Submit Report</button>
+            </div>
+        </div>
+        
+        <div style="background: #E8E0D5; padding: 15px; border-radius: 15px; margin-top: 20px; text-align: center;">
+            <p style="color: #1E3A5F;">📱 <strong>No smartphone?</strong> Send SMS to <strong>32278</strong> with your location and problem. You'll get a reference number!</p>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Every report gets a reference number. Keep it as proof.</p>
+        <p style="font-size: 12px; margin-top: 10px;">&copy; 2026 Kimberley Connect</p>
+    </div>
+    
+    <script>
+        const reportType = localStorage.getItem('reportType') || 'Water';
+        document.getElementById('reportTypeDisplay').innerHTML = `📍 Reporting: ${reportType} Issue`;
+        
+        function submitReport() {
+            const location = document.getElementById('location').value;
+            const description = document.getElementById('description').value;
+            localStorage.setItem('reportLocation', location);
+            localStorage.setItem('reportDescription', description);
+            window.location.href = '/track/success/';
+        }
+    </script>
+</body>
+</html>

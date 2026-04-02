@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kimberley Connect - Report Sent!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #F5F0E6;
+            color: #2C2B28;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: #1E3A5F;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+        }
+        
+        .nav {
+            background: #2C2B28;
+            padding: 12px 0;
+            text-align: center;
+        }
+        
+        .nav a {
+            color: #F5F0E6;
+            text-decoration: none;
+            margin: 0 20px;
+            padding: 8px 16px;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+        
+        .nav a:hover {
+            background: #1E3A5F;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+        
+        .success-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid #E8E0D5;
+        }
+        
+        .success-icon {
+            background: #28a745;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 50px;
+            color: white;
+        }
+        
+        h1 {
+            color: #28a745;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #5A5A5A;
+            margin-bottom: 25px;
+        }
+        
+        .receipt-box {
+            background: #F5F0E6;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 1px solid #E8E0D5;
+        }
+        
+        .receipt-label {
+            color: #1E3A5F;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .reference-number {
+            font-size: 32px;
+            font-family: monospace;
+            font-weight: bold;
+            letter-spacing: 3px;
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            display: inline-block;
+            margin: 10px 0;
+            color: #1E3A5F;
+            border: 1px solid #E8E0D5;
+        }
+        
+        .keep-safe {
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        .next-steps {
+            background: #E8F4F8;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: left;
+            border-left: 5px solid #1E3A5F;
+        }
+        
+        .next-steps h3 {
+            color: #1E3A5F;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #D4E0E5;
+        }
+        
+        .step:last-child {
+            border-bottom: none;
+        }
+        
+        .step-number {
+            background: #1E3A5F;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-text {
+            flex: 1;
+        }
+        
+        .sms-box {
+            background: #FFF3CD;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 5px solid #FFC107;
+            text-align: center;
+        }
+        
+        .sms-box strong {
+            color: #856404;
+        }
+        
+        .sms-command {
+            background: white;
+            padding: 12px 20px;
+            font-family: monospace;
+            font-size: 18px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 15px 0;
+            border-radius: 10px;
+            border: 1px solid #FFC107;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn-download {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .btn-download:hover {
+            background: #218838;
+        }
+        
+        .btn-map {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .btn-map:hover {
+            background: #138496;
+        }
+        
+        .btn-new {
+            background: #1E3A5F;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .btn-new:hover {
+            background: #0F2B44;
+        }
+        
+        .footer {
+            background: #1E3A5F;
+            color: #F5F0E6;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        
+        .footer p {
+            font-size: 14px;
+        }
+        
+        @media (max-width: 500px) {
+            .reference-number {
+                font-size: 22px;
+                letter-spacing: 1px;
+            }
+            .step-number {
+                width: 28px;
+                height: 28px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📱 Kimberley Connect</h1>
+    </div>
+    
+    <div class="nav">
+        <a href="/">🏠 Home</a>
+        <a href="#" onclick="alert('📍 Coming soon: View all active issues in your area')">🗺️ Community Map</a>
+        <a href="#" onclick="alert('📞 Call our support: 0800 123 456')">📞 Help Desk</a>
+    </div>
+    
+    <div class="container">
+        <div class="success-card">
+            <div class="success-icon">✅</div>
+            <h1>REPORT SENT!</h1>
+            <p class="subtitle">Thank you for reporting. You're helping your community.</p>
+            
+            <div class="receipt-box">
+                <div class="receipt-label">📋 YOUR DIGITAL RECEIPT</div>
+                <div class="reference-number">{{ reference }}</div>
+                <p class="keep-safe">✉️ <strong>This is your proof. Keep it safe.</strong></p>
+                <p style="font-size: 12px; margin-top: 8px;">Marius, you can now throw away that notebook!</p>
+            </div>
+            
+            <div class="next-steps">
+                <h3>📋 WHAT HAPPENS NEXT?</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-text">📱 SMS sent to your phone with reference number</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-text">🏛️ {{ report_type }} Department assigned to your case</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-text">🚛 You'll get SMS when crew is dispatched</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-text">✅ We'll ask: "Is it fixed?" — You reply YES or NO</div>
+                </div>
+            </div>
+            
+            <div class="sms-box">
+                <strong>📱 TRACK BY SMS</strong><br>
+                Reply to this number:<br>
+                <div class="sms-command">STATUS {{ reference }}</div>
+                Send to: <strong>32278</strong><br>
+                <p style="margin-top: 10px;">✨ No smartphone? No data? SMS works on any phone!</p>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn-download" onclick="alert('📄 PDF downloaded! Your report history saved. Show this to your ward councillor.')">
+                    📄 DOWNLOAD PROOF (PDF)
+                </button>
+                <button class="btn-map" onclick="alert('🗺️ Viewing on map: {{ location }}')">
+                    🗺️ VIEW ON MAP
+                </button>
+            </div>
+            
+            <button class="btn-new" onclick="window.location.href='/'">
+                📝 REPORT ANOTHER PROBLEM
+            </button>
+            
+            <p style="margin-top: 25px; font-size: 12px; color: #8B8B8B;">
+                {{ date }} | {{ time }} | Reference: {{ reference }}
+            </p>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Every report gets a reference number. Keep it as proof.</p>
+        <p style="font-size: 12px; margin-top: 10px;">&copy; 2026 Kimberley Connect | Service Delivery for All</p>
+    </div>
+</body>
+</html>

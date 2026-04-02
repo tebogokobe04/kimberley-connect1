@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Track Report</title>
+</head>
+<body>
+    <h1>Track Your Report</h1>
+
+    {% if reference %}
+        <p>Reference Number: <strong>{{ reference }}</strong></p>
+        <p>Status: <strong>{{ status }}</strong></p>
+    {% else %}
+        <p>No reference provided. Please enter a reference number.</p>
+    {% endif %}
+
+    <a href="/">Go Home</a>
+</body>
+</html>

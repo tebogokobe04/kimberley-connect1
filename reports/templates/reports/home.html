@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kimberley Connect - Report Community Issues</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#F5F0E6; color:#2C2B28; line-height:1.6; }
+
+/* Header */
+.header { background:#1E3A5F; color:white; padding:20px 0; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+.header h1 { font-size:32px; margin-bottom:8px; }
+.header h1 span { font-size:36px; }
+.header p { font-size:16px; opacity:0.9; }
+
+/* Navigation */
+.nav { background:#2C2B28; padding:12px 0; text-align:center; }
+.nav a { color:#F5F0E6; text-decoration:none; margin:0 20px; padding:8px 16px; border-radius:25px; transition:all 0.3s; font-weight:500; }
+.nav a:hover { background:#1E3A5F; color:white; }
+
+/* Container */
+.container { max-width:1000px; margin:40px auto; padding:0 20px; }
+
+/* Welcome Box */
+.welcome-box { background:white; padding:30px; border-radius:20px; text-align:center; margin-bottom:40px; box-shadow:0 5px 20px rgba(0,0,0,0.05); border-left:5px solid #1E3A5F; }
+.welcome-box h2 { color:#1E3A5F; font-size:28px; margin-bottom:15px; }
+.welcome-box p { color:#5A5A5A; font-size:16px; }
+.how-to-btn { background:#1E3A5F; color:white; border:none; padding:14px 35px; font-size:16px; font-weight:bold; border-radius:50px; cursor:pointer; margin-top:20px; transition:all 0.3s; box-shadow:0 2px 8px rgba(0,0,0,0.2); }
+.how-to-btn:hover { background:#0F2B44; transform:scale(1.02); }
+
+/* Icon Grid */
+.section-title { text-align:center; margin-bottom:30px; }
+.section-title h3 { color:#1E3A5F; font-size:24px; margin-bottom:8px; }
+.section-title p { color:#8B8B8B; }
+.icon-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:25px; margin-bottom:50px; }
+.icon-card { background:white; text-align:center; padding:30px 20px; border-radius:20px; cursor:pointer; transition:all 0.3s; box-shadow:0 5px 15px rgba(0,0,0,0.08); border:1px solid #E8E0D5; }
+.icon-card:hover { transform:translateY(-10px) scale(1.03); box-shadow:0 18px 35px rgba(30,58,95,0.18); border-color:#1E3A5F; }
+.icon { font-size:65px; display:block; margin-bottom:15px; }
+.icon-label { font-size:20px; font-weight:bold; color:#1E3A5F; display:block; margin-bottom:8px; }
+.icon-desc { color:#8B8B8B; font-size:13px; }
+
+/* SMS Box */
+.sms-box { background:#2C2B28; color:white; padding:30px; border-radius:20px; text-align:center; margin-bottom:40px; }
+.sms-box h3 { font-size:22px; margin-bottom:15px; }
+.sms-code { background:#1E3A5F; padding:12px 25px; font-family:monospace; font-size:28px; font-weight:bold; display:inline-block; margin:15px 0; border-radius:12px; letter-spacing:2px; }
+.sms-example { background: rgba(255,255,255,0.1); padding:10px 20px; border-radius:10px; font-family:monospace; display:inline-block; margin:10px 0; }
+.sms-btn { background:#F5F0E6; color:#2C2B28; border:none; padding:12px 30px; border-radius:50px; font-size:14px; font-weight:bold; cursor:pointer; margin-top:15px; transition:all 0.3s; }
+.sms-btn:hover { background:white; transform:scale(1.02); }
+
+/* Footer */
+.footer { background:#1E3A5F; color:#F5F0E6; text-align:center; padding:40px 20px 20px; margin-top:40px; }
+.footer-content { max-width:1000px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:30px; text-align:left; margin-bottom:30px; }
+.footer-section h4 { margin-bottom:15px; font-size:18px; }
+.footer-section p, .footer-section a { color:#E8E0D5; text-decoration:none; font-size:14px; line-height:1.8; }
+.footer-section a:hover { text-decoration:underline; }
+.copyright { text-align:center; padding-top:20px; border-top:1px solid rgba(245,240,230,0.2); font-size:12px; }
+
+/* Modal */
+.modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:1000; justify-content:center; align-items:center; }
+.modal-content { background:#F5F0E6; max-width:500px; width:90%; padding:30px; border-radius:20px; position:relative; color:#2C2B28; }
+.modal-content h3 { color:#1E3A5F; margin-bottom:20px; }
+.modal-content ul { margin-left:20px; margin-bottom:20px; }
+.modal-content li { margin:10px 0; }
+.close-modal { position:absolute; top:15px; right:20px; font-size:24px; cursor:pointer; color:#8B8B8B; }
+.close-modal:hover { color:#1E3A5F; }
+
+@media (max-width:700px) {
+    .icon-grid { grid-template-columns:repeat(2,1fr); gap:15px; }
+    .footer-content { grid-template-columns:1fr; text-align:center; }
+    .nav a { margin:0 10px; font-size:14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+    <h1><span>📱</span> Kimberley Connect</h1>
+    <p>Your Voice. Your Community. Real Change.</p>
+</div>
+
+<!-- Navigation -->
+<div class="nav">
+    <a href="/">🏠 Home</a>
+    <a href="#" onclick="alert('📍 Coming soon: View all active issues in your area')">🗺️ Community Map</a>
+    <a href="#" onclick="alert('📞 Call our support: 0800 123 456')">📞 Help Desk</a>
+</div>
+
+<!-- Main Container -->
+<div class="container">
+
+    <!-- Welcome Box -->
+    <div class="welcome-box">
+        <h2>🇿🇦 Report Service Delivery Issues</h2>
+        <p>Water leaks • Sewage spills • Potholes • Waste collection</p>
+        <p style="margin-top: 15px;">Every report gets a reference number. We SMS you proof. No more silence.</p>
+        <button class="how-to-btn" onclick="showHowToUse()">📖 HOW TO USE THIS WEBSITE</button>
+    </div>
+
+    <!-- Icon Grid -->
+    <div class="section-title">
+        <h3>⚡ Report in Seconds</h3>
+        <p>Tap any icon below to start</p>
+    </div>
+
+    <div class="icon-grid">
+        <div class="icon-card" data-type="Water">
+            <span class="icon">💧</span>
+            <span class="icon-label">WATER</span>
+            <span class="icon-desc">Leaks • Burst pipes</span>
+        </div>
+        <div class="icon-card" data-type="Sewage">
+            <span class="icon">🚽</span>
+            <span class="icon-label">SEWAGE</span>
+            <span class="icon-desc">Spills • Blockages</span>
+        </div>
+        <div class="icon-card" data-type="Roads">
+            <span class="icon">🕳️</span>
+            <span class="icon-label">ROADS</span>
+            <span class="icon-desc">Potholes • Signs</span>
+        </div>
+        <div class="icon-card" data-type="Waste">
+            <span class="icon">🗑️</span>
+            <span class="icon-label">WASTE</span>
+            <span class="icon-desc">Collection • Dumping</span>
+        </div>
+    </div>
+
+    <!-- SMS Box -->
+    <div class="sms-box">
+        <h3>📱 Don't have a smartphone?</h3>
+        <p>No problem! Use any phone to report:</p>
+        <div class="sms-code">32278</div>
+        <p>Type your message:</p>
+        <div class="sms-example">💧 "Water, Limpopo Street, Kimberley"</div>
+        <div class="sms-example">🚽 "Sewage, Riverside, near the bridge"</div>
+        <p>✅ You will get a reference number by SMS instantly</p>
+        <button class="sms-btn" onclick="alert('📱 Open your SMS app, send to 32278 with your location and problem. Example: Water, Main Road. No data needed!')">
+            📲 How to report by SMS
+        </button>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>📱 Kimberley Connect</h4>
+            <p>Reporting service delivery issues made simple. Every report gets proof. Every citizen gets a voice.</p>
+        </div>
+        <div class="footer-section">
+            <h4>🔗 Quick Links</h4>
+            <p><a href="#" onclick="alert('Coming soon')">📋 Track Your Report</a></p>
+            <p><a href="#" onclick="alert('Coming soon')">🗺️ Community Map</a></p>
+            <p><a href="#" onclick="alert('Coming soon')">📄 Download Your Reports</a></p>
+        </div>
+        <div class="footer-section">
+            <h4>📞 Contact</h4>
+            <p>📧 support@kimberleyconnect.org</p>
+            <p>📞 0800 123 456 (Toll-free)</p>
+            <p>📍 Kimberley, Northern Cape</p>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>&copy; 2026 Kimberley Connect | Every report matters | Service Delivery for All</p>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="howToModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeHowToUse()">&times;</span>
+        <h3>📖 How to Use Kimberley Connect</h3>
+        <ul>
+            <li><strong>📱 Smartphone Users:</strong> Tap any icon (💧 Water, 🚽 Sewage, 🕳️ Roads, 🗑️ Waste) to start your report. Add location and photos, then submit.</li>
+            <li><strong>📞 Basic Phone Users:</strong> Send an SMS to <strong>32278</strong> with your problem and location. Example: "Water, Limpopo Street"</li>
+            <li><strong>✅ Get Proof:</strong> You'll receive an SMS with a reference number (e.g., WAT-240301-001). Keep it!</li>
+            <li><strong>🔍 Track Progress:</strong> Reply "STATUS" followed by your reference number to 32278</li>
+            <li><strong>✉️ Confirm Fix:</strong> When work is done, you'll get an SMS asking "Is it fixed?" Reply YES or NO</li>
+            <li><strong>📄 Download Proof:</strong> Get a PDF with all your reports to show your ward councillor</li>
+        </ul>
+        <p style="margin-top: 15px; color: #1E3A5F;"><strong>⭐ No data? No smartphone? No problem! SMS works on any phone.</strong></p>
+    </div>
+</div>
+
+<script>
+// Icon clicks
+document.querySelectorAll('.icon-card').forEach(card => {
+    card.onclick = () => {
+        const type = card.getAttribute('data-type');
+        localStorage.setItem('reportType', type);
+        window.location.href = '/report/';
+    };
+});
+
+// Modal functions
+function showHowToUse() { document.getElementById('howToModal').style.display = 'flex'; }
+function closeHowToUse() { document.getElementById('howToModal').style.display = 'none'; }
+window.onclick = function(event) { if (event.target === document.getElementById('howToModal')) { closeHowToUse(); } }
+</script>
+
+</body>
+</html>
